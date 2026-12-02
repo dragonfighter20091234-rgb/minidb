@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minidb-engine"
+version = "0.1.0"
+description = "A small educational SQL database engine with indexes and atomic snapshots"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Aadithyan M S" }]
+dependencies = []
+keywords = ["database", "sql", "education", "storage-engine"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Database",
+  "Topic :: Education",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "ruff>=0.11,<1", "build>=1.2,<2"]
+
+[project.scripts]
+minidb = "minidb.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["minidb*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
