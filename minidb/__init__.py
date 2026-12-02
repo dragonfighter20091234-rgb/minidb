@@ -4,12 +4,12 @@ from .engine import Database, QueryResult
 from .errors import ConstraintError, ExecutionError, MiniDBError, ParseError, TransactionError
 
 __all__ = [
+    "ConstraintError",
     "Database",
-    "QueryResult",
+    "ExecutionError",
     "MiniDBError",
     "ParseError",
-    "ExecutionError",
-    "ConstraintError",
+    "QueryResult",
     "TransactionError",
 ]
 __version__ = "0.1.0"
