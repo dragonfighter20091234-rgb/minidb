@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="MiniDB is an educational Python database engine with a documented SQL subset, indexes, and transactions." />
+    <title>MiniDB — an educational database engine</title>
+    <style>
+      :root { color-scheme: light; --ink: #202820; --muted: #69746a; --line: #dce4db; --green: #2e6950; --paper: #fbfcf9; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+      main { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 64px 0 80px; }
+      .eyebrow { color: var(--green); font: 700 12px/1.2 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+      h1 { max-width: 680px; margin: 14px 0; font-size: clamp(40px, 7vw, 68px); line-height: 1.03; letter-spacing: -.05em; }
+      h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -.025em; }
+      p { color: var(--muted); }
+      .lead { max-width: 650px; font-size: 19px; }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 56px; }
+      a { color: var(--green); font-weight: 650; }
+      .button { padding: 10px 15px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+      .primary { background: var(--green); border-color: var(--green); color: white; }
+      section { padding: 26px 0; border-top: 1px solid var(--line); }
+      pre { overflow-x: auto; padding: 18px; border-radius: 10px; background: #1e2923; color: #e4f0e6; font: 14px/1.7 ui-monospace, monospace; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 12px; margin-top: 18px; }
+      .card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+      .card p { margin-bottom: 0; font-size: 14px; }
+      footer { margin-top: 30px; color: var(--muted); font-size: 14px; }
+      @media (max-width: 600px) { main { padding-top: 42px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="eyebrow">Python · storage · SQL</span>
+      <h1>A small database you can understand.</h1>
+      <p class="lead">MiniDB is an educational, single-process Python engine. It accepts a documented SQL subset, builds sorted indexes, persists JSON snapshots, and demonstrates explicit transactions.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/dragonfighter20091234-rgb/minidb">View the source on GitHub ↗</a>
+        <a class="button" href="https://github.com/dragonfighter20091234-rgb/minidb/blob/main/docs/SQL_REFERENCE.md">Read the SQL reference</a>
+      </div>
+      <section>
+        <h2>Try it locally</h2>
+        <p>Install the repository, open the REPL, and create a table. The public page is documentation; the Python engine runs on your machine.</p>
+        <pre><code>python -m pip install git+https://github.com/dragonfighter20091234-rgb/minidb.git
+minidb ./data/catalog.json
+
+CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT NOT NULL);
+INSERT INTO notes (id, body) VALUES (1, 'Read the storage guide');
+EXPLAIN SELECT * FROM notes WHERE id = 1;</code></pre>
+      </section>
+      <section>
+        <h2>What it demonstrates</h2>
+        <div class="grid">
+          <article class="card"><strong>Query execution</strong><p>Filtered selection, ordering, limits, updates, and deletes.</p></article>
+          <article class="card"><strong>Indexes</strong><p>Equality and range lookup with a simple query plan explanation.</p></article>
+          <article class="card"><strong>Transactions</strong><p>Explicit commit and rollback around atomic JSON snapshots.</p></article>
+        </div>
+      </section>
+      <section>
+        <h2>Project limits</h2>
+        <p>This is a learning project, not a production database service. It has no joins, multi-process locking, or concurrent transaction isolation.</p>
+        <p><a href="https://github.com/dragonfighter20091234-rgb/minidb/blob/main/docs/ARCHITECTURE.md">Architecture</a> · <a href="https://github.com/dragonfighter20091234-rgb/minidb/blob/main/README.md">README and tests</a></p>
+      </section>
+      <footer>Open source · Python 3.11+ · MIT licensed</footer>
+    </main>
+  </body>
+</html>
